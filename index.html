@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Class 3 English Sem-2 · పదాలు – స్పెల్లింగ్ రీడింగ్ యాప్</title>
+<style>
+:root{--bg:#fff8e7;--ink:#3b2a20;--teal:#13a8a8;--teal2:#0d7f80;--yellow:#ffd54a;--pink:#ff6f91;--card:#fff;--muted:#7a6a5f;--sh:0 6px 18px rgba(60,40,20,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans Telugu","Nirmala UI","Gautami",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+header{background:linear-gradient(135deg,#13a8a8,#0d7f80 60%,#0b6667);color:#fff;padding:14px 14px 18px;border-radius:0 0 26px 26px;box-shadow:var(--sh);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,213,74,.35)}
+.hrow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.photo{width:84px;height:84px;border-radius:50%;border:4px solid var(--yellow);background:#fff center/cover no-repeat;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.htxt h1{margin:0;font-size:20px;line-height:1.25}
+.htxt p{margin:3px 0 0;font-size:13px;opacity:.95}
+.back{position:relative;z-index:1;background:rgba(255,255,255,.22);color:#fff;padding:7px 14px;border-radius:20px;font-size:14px;margin-bottom:10px;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:14px}
+.screen{display:none;animation:fade .3s}.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tip{background:#fff3cd;border-radius:12px;padding:9px 12px;font-size:13.5px;margin:4px 0 12px;line-height:1.6}
+.lessons{display:flex;flex-direction:column;gap:14px}
+.lc{background:var(--card);border-radius:22px;box-shadow:var(--sh);display:flex;align-items:center;gap:14px;padding:14px;text-align:left;border-left:9px solid var(--c);width:100%}
+.lc .e{font-size:48px;flex:none}
+.lc small{display:inline-block;background:var(--c);color:#fff;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:800}
+.lc b{display:block;font-size:19px;margin:3px 0 1px;color:var(--ink);font-family:system-ui,sans-serif}
+.lc i{font-style:normal;font-size:14px;color:var(--muted)}
+.lc .cnt{margin-left:auto;background:var(--yellow);border-radius:14px;padding:6px 10px;font-weight:900;font-size:15px;text-align:center;line-height:1.1}
+.lc .cnt span{display:block;font-size:11px;font-weight:700}
+.lhead{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:12px 14px;display:flex;gap:12px;align-items:center;border-left:9px solid var(--c);margin-bottom:12px}
+.lhead .e{font-size:44px}.lhead b{font-size:19px;display:block;font-family:system-ui}.lhead i{font-style:normal;font-size:14px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 12px}
+.ab{background:var(--teal);color:#fff;border-radius:16px;padding:13px 18px;font-size:17px;font-weight:800;box-shadow:0 4px 0 var(--teal2)}
+.ab.y{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 #d9a900}
+.ab.p{background:var(--pink);box-shadow:0 4px 0 #c9476b}
+.ab:active{transform:translateY(3px);box-shadow:none}
+.search{width:100%;padding:12px 16px;border-radius:14px;border:2px solid #f0dcb4;font-size:16px;font-family:inherit;margin-bottom:12px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.wc{background:var(--card);border-radius:18px;padding:10px 6px;box-shadow:var(--sh);text-align:center;border-bottom:5px solid var(--yellow)}
+.wc .no{font-size:11px;color:var(--muted);font-weight:700}
+.wc .e{font-size:42px;line-height:1.15}
+.wc .w{font-size:20px;font-weight:800;color:var(--teal2);margin-top:2px;font-family:system-ui,sans-serif}
+.wc .m{font-size:13.5px;font-weight:700;color:var(--pink)}
+.detail{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:20px 16px;text-align:center;position:relative}
+.detail .count{position:absolute;top:12px;right:16px;font-size:15px;color:var(--muted);font-weight:800}
+.detail .lt{position:absolute;top:12px;left:16px;font-size:12px;color:#fff;background:var(--c);border-radius:10px;padding:2px 9px;font-weight:800}
+.detail .e{font-size:120px;line-height:1.1;margin:18px 0 8px;animation:pop .45s}
+.detail .w{font-size:50px;font-weight:900;color:var(--teal2);letter-spacing:1px;font-family:system-ui,sans-serif}
+.letters{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0}
+.letters span{background:#e9fbfb;border:3px solid var(--teal);color:var(--teal2);border-radius:12px;min-width:44px;height:52px;padding:0 6px;font-size:28px;font-weight:800;font-family:system-ui;display:flex;align-items:center;justify-content:center;transition:.2s}
+.letters span.hid{color:transparent;background:#f6f6f6;border-color:#cfcfcf;border-style:dashed}
+.letters span.show{animation:pop .35s}
+.letters span.hl{background:var(--yellow);border-color:#e0a800;transform:translateY(-6px)}
+.detail .p{font-size:24px;color:var(--muted);margin-top:4px}
+.detail .m{font-size:32px;font-weight:800;margin:6px 0 16px;color:var(--pink)}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.nav .ab{flex:1}
+.gbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 12px}
+.ab.g{background:linear-gradient(135deg,#7b61ff,#13a8a8);box-shadow:0 4px 0 #4b3bb0}
+.gtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.prog{height:12px;background:#f0e3c8;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--yellow),#2bb673);transition:.4s;width:0}
+.stage{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 14px;text-align:center;min-height:320px}
+.q{font-size:16px;font-weight:700;color:var(--muted)}
+.qe{font-size:100px;line-height:1.1;margin:6px 0;animation:pop .4s}
+.slots{display:flex;justify-content:center;gap:6px;margin:14px 0;flex-wrap:wrap}
+.slot{width:44px;height:54px;border-bottom:4px solid var(--teal);font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:system-ui;color:var(--teal2);background:#f4fbfb;border-radius:8px 8px 0 0}
+.slots.sm .slot{width:34px;height:48px;font-size:25px}.slots.xs .slot{width:27px;height:44px;font-size:21px}.slots.sm,.slots.xs{gap:4px}
+.slot.nx{background:#fff6d1;border-color:#e0a800}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tile{min-width:50px;height:56px;border-radius:14px;background:var(--yellow);font-size:30px;font-weight:900;box-shadow:0 4px 0 #d9a900;font-family:system-ui;color:var(--ink)}
+.tile.used{visibility:hidden}
+.tile.no{background:#ffb3bd;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:30px;font-size:19px;font-weight:800;margin-top:12px}
+.fb.ok{color:#2bb673}.fb.no{color:#e9475b}
+.end .stars{font-size:52px;letter-spacing:4px}.end h3{font-size:26px;margin:8px 0}
+.confetti{position:fixed;top:-20px;font-size:26px;animation:fall 2.6s linear forwards;pointer-events:none;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.lc.gm{--c:#7b61ff;background:linear-gradient(135deg,#f3efff,#e9fbfb)}
+footer{text-align:center;padding:18px 12px 26px;font-size:14px;color:var(--teal2);font-weight:700}
+.wa{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:420px;background:#25D366;color:#fff;text-decoration:none;border-radius:16px;padding:10px 14px;box-shadow:0 4px 12px rgba(37,211,102,.35);text-align:left}
+.wa .wai{font-size:26px}.wa b{display:block;font-size:16px;color:#fff}.wa small{display:block;font-size:12px;opacity:.95;font-weight:600}
+.wa:active{transform:scale(.97)}
+.wa.yt{background:#FF0000;box-shadow:0 4px 12px rgba(255,0,0,.3);margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="backBtn" style="display:none" onclick="goBack()">⬅ వెనుకకు</button>
+  <div class="hrow">
+    <div class="photo" style="background-image:url(data:image/jpeg;base64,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)"></div>
+    <div class="htxt">
+      <h1>Class 3 English – Sem 2</h1>
+      <p>📖 పాఠంలోని పదాలు · 🔤 స్పెల్లింగ్ · 🔊 విందాం – చదువుదాం</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="screen on" id="s-home">
+    <div class="tip">💡 ఒక పాఠం ఎంచుకోండి. ప్రతి పదానికి చిత్రం, ఉచ్ఛారణ, తెలుగు అర్థం ఉన్నాయి. <b>🔤 స్పెల్లింగ్</b> నొక్కితే ఒక్కో అక్షరం పలికినప్పుడే ఆ అక్షరం కనిపిస్తుంది. ముందు పాఠాల్లో వచ్చిన పదాలు తర్వాతి పాఠాల్లో మళ్ళీ రావు. <b>🎮 స్పెల్లింగ్ ఆట</b>లో పదం విని అక్షరాలు అమర్చండి.</div>
+    <div class="lessons" id="lessonList"></div>
+    <div class="lessons" style="margin-top:14px"><button class="lc gm" onclick="startGame(-1)"><span class="e">🎮</span><span><small>అన్ని పాఠాలు</small><b>స్పెల్లింగ్ ఆట</b><i>చెప్పిన పదానికి అక్షరాలు అమర్చు</i></span></button></div>
+  </section>
+  <section class="screen" id="s-lesson">
+    <div class="lhead" id="lHead"></div>
+    <div class="gbar"><button class="ab y" onclick="openWord(0,true)">▶️ అన్ని పదాలు వరుసగా (ఆటో)</button><button class="ab g" onclick="startGame(LI)">🎮 స్పెల్లింగ్ ఆట</button></div>
+    <input class="search" id="search" placeholder="🔍 పదం వెతకండి">
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="screen" id="s-detail">
+    <div class="detail">
+      <div class="lt" id="dLt"></div>
+      <div class="count" id="dCount"></div>
+      <div class="e" id="dE"></div>
+      <div class="w" id="dW"></div>
+      <div class="letters" id="dL"></div>
+      <div class="p" id="dP"></div>
+      <div class="m" id="dM"></div>
+      <div class="acts">
+        <button class="ab" onclick="sayWord()">🔊 పదం</button>
+        <button class="ab y" onclick="spellWord()">🔤 స్పెల్లింగ్</button>
+        <button class="ab p" onclick="sayMeaning()">🗣️ అర్థం</button>
+        <button class="ab" id="autoBtn" onclick="toggleAuto()">▶️ ఆటో</button>
+      </div>
+      <div class="nav"><button class="ab y" onclick="step(-1)">⬅ ముందుది</button><button class="ab y" onclick="step(1)">తరువాతది ➡</button></div>
+    </div>
+  </section>
+  <section class="screen" id="s-play">
+    <div class="gtop"><span id="gName">🎮 స్పెల్లింగ్ ఆట</span><span>⭐ <span id="gScore">0</span></span></div>
+    <div class="prog"><div id="gProg"></div></div>
+    <div class="stage" id="stage"></div>
+  </section>
+</main>
+<footer>ఈ యాప్ ఉపాధ్యాయుడు <b>కొల్లి తాతబాబు</b> చే డిజైన్ చేయబడినది
+<a class="wa" href="https://whatsapp.com/channel/0029VbEYdSF2kNFzgLrFXM0t" target="_blank" rel="noopener"><span class="wai">🟢</span><span><b>ఈ వాట్సాప్ ఛానల్‌లో చేరండి</b><small>Follow the G_FLN ANDHRA PRADESH channel on WhatsApp</small></span></a><a class="wa yt" href="https://youtube.com/@jahnavikolli7351?si=7EeUogMzV7jtUh9D" target="_blank" rel="noopener"><span class="wai">▶️</span><span><b>ఈ యూట్యూబ్ ఛానల్‌ను సబ్‌స్క్రైబ్ చేయండి</b><small>Subscribe on YouTube: @jahnavikolli7351</small></span></a></footer>
+<script>
+const RAW={"l1":"#5|The Good Samaritan|మంచి సమరయుడు|🫏\nonce|వన్స్|ఒకప్పుడు / ఒకసారి|1️⃣\nupon|అపాన్|మీద|⬆️\na|అ / ఎ|ఒక|🅰️\ntime|టైమ్|సమయం / కాలం|⏰\nan|అన్ / యాన్|ఒక|🅰️\nhonest|ఆనెస్ట్|నిజాయితీ గల|😇\nJewish|జూయిష్|యూదు|🧔\nman|మ్యాన్|మనిషి|👨\nlived|లివ్డ్|నివసించాడు|🏠\nin|ఇన్|లో / లోపల|📥\nJerusalem|జెరూసలెమ్|యెరూషలేము (ఒక నగరం)|🏙️\none|వన్|ఒకటి / ఒక|☝️\nmorning|మార్నింగ్|ఉదయం|🌅\nhe|హీ|అతను|👦\nput|పుట్|పెట్టాడు|📥\nsome|సమ్|కొంత / కొన్ని|🤏\nmoney|మనీ|డబ్బు|💰\nbag|బ్యాగ్|సంచి|👜\nand|అండ్|మరియు|➕\nstarted|స్టార్టెడ్|మొదలుపెట్టాడు|🏁\nhis|హిజ్|అతని|👉\njourney|జర్నీ|ప్రయాణం|🧳\nto|టు|కు / వైపు|➡️\nJericho|జెరికో|యెరికో (ఒక పట్టణం)|🏘️\nsuddenly|సడన్లీ|అకస్మాత్తుగా|⚡\nof|ఆఫ్|యొక్క|🔗\ngang|గ్యాంగ్|ముఠా|👥\nrobbers|రాబర్స్|దొంగలు|🦹\nbeat|బీట్|కొట్టారు|👊\nhim|హిమ్|అతన్ని|👦\nup|అప్|పైకి|⬆️\ncruelly|క్రూయెల్లీ|క్రూరంగా|😠\ntook|టుక్|తీసుకున్నారు|🫳\naway|అవే|దూరంగా|↗️\nall|ఆల్|అన్నీ / అందరూ|💯\nthe|ద / ది|ఆ (నిర్దిష్టం)|👆\nwas|వాజ్|ఉండెను / ఉన్నాడు|🕰️\nseriously|సీరియస్లీ|తీవ్రంగా|❗\nwounded|వూండెడ్|గాయపడిన|🤕\nleft|లెఫ్ట్|వదిలేశారు / ఎడమ|⬅️\non|ఆన్|మీద / పైన|🔝\nroad|రోడ్|రోడ్డు / దారి|🛣️\nafter|ఆఫ్టర్|తర్వాత|⏩\nheard|హర్డ్|విన్నాడు|👂\nfootsteps|ఫుట్‌స్టెప్స్|అడుగుల చప్పుడు|👣\nopened|ఓపెన్డ్|తెరిచాడు|📖\neyes|ఐస్|కళ్ళు|👀\nwith|విత్|తో|🤝\ngreat|గ్రేట్|గొప్ప / చాలా|🌟\ndifficulty|డిఫికల్టీ|కష్టం|😣\nsaw|సా|చూశాడు|👁️\npriest|ప్రీస్ట్|పూజారి|🧑‍🦳\nnearby|నియర్‌బై|దగ్గరలో|📍\nwill|విల్|(భవిష్యత్తు) చేస్తాడు|🔜\ncertainly|సర్టెన్లీ|తప్పకుండా|✅\nhelp|హెల్ప్|సహాయం చేయు|🆘\nme|మీ|నన్ను / నాకు|🙋\nthought|థాట్|అనుకున్నాడు|💭\nbut|బట్|కానీ|↩️\ndid|డిడ్|చేశాడు|✔️\nnot|నాట్|కాదు / లేదు|🚫\nstop|స్టాప్|ఆగు / ఆపు|🛑\nwent|వెంట్|వెళ్ళాడు|🚶\nway|వే|దారి / మార్గం|🛤️\nlater|లేటర్|తరువాత|⏭️\nLevite|లీవైట్|లేవీయుడు|🚶‍♂️\ncame|కేమ్|వచ్చాడు|🏃\nthat|దట్|అది / ఆ|👉\nsurely|ష్యూర్లీ|తప్పకుండా|💯\nalso|ఆల్సో|కూడా|➕\nthen|దెన్|అప్పుడు|⏭️\ncoming|కమింగ్|వస్తూ|🚶\ntowards|టువర్డ్స్|వైపు|➡️\nriding|రైడింగ్|స్వారీ చేస్తూ|🏇\ndonkey|డాంకీ|గాడిద|🫏\nSamaritan|సమారిటన్|సమరయుడు|🧑\nJews|జూస్|యూదులు|👥\ndidn't|డిడ్‌న్ట్|చేయలేదు|🙅\nlike|లైక్|ఇష్టపడు|👍\nSamaritans|సమారిటన్స్|సమరయులు|👥\ntreat|ట్రీట్|ప్రవర్తించు / చూసుకో|🤝\nthem|దెమ్|వారిని|👥\nvery|వెరీ|చాలా|🔝\nwell|వెల్|బాగా|👌\nmay|మే|కావచ్చు|🤔\neven|ఈవెన్|కూడా / పైగా|➕\nlaugh|లాఫ్|నవ్వు|😂\nat|ఆట్|వద్ద / చూసి|📍\nwho|హూ|ఎవరు|❓\ndying|డైయింగ్|చనిపోతున్న|😵\nwhen|వెన్|ఎప్పుడు / ఎప్పుడైతే|🕑\nstopped|స్టాప్డ్|ఆపాడు|🛑\ngot|గాట్|దిగాడు / పొందాడు|🙌\noff|ఆఫ్|కిందికి / నుంచి|⬇️\nits|ఇట్స్|దాని|👉\nback|బ్యాక్|వీపు / వెనుక|🔙\nfelt|ఫెల్ట్|అనిపించింది|💓\ncompassion|కంపాషన్|జాలి / కరుణ|💗\nfor|ఫర్|కోసం|🎁\nknelt|నెల్ట్|మోకరిల్లాడు|🧎\nnear|నియర్|దగ్గర|📍\nasked|ఆస్క్డ్|అడిగాడు|❓\nwhat|వాట్|ఏమిటి|❔\nhad|హ్యాడ్|కలిగి ఉండెను|✋\nhappened|హ్యాపెన్డ్|జరిగింది|💥\nalmost|ఆల్మోస్ట్|దాదాపు|🔜\nfainting|ఫెయింటింగ్|స్పృహ తప్పుతూ|😵\ncould|కుడ్|చేయగలిగాడు|💪\nutter|అటర్|పలుకు|🗣️\nonly|ఓన్లీ|మాత్రమే|☝️\nword|వర్డ్|మాట / పదం|🔤\nI|ఐ|నేను|🙋\nyou|యూ|నువ్వు / మీరు|👉\nsaid|సెడ్|అన్నాడు / చెప్పాడు|💬\ntender|టెండర్|మృదువైన|🤲\nvoice|వాయిస్|స్వరం / గొంతు|🎙️\nfew|ఫ్యూ|కొన్ని|🤏\nthings|థింగ్స్|వస్తువులు|📦\nout|అవుట్|బయటకు|🚪\ngently|జెంట్లీ|మెల్లగా|🪶\nlifted|లిఫ్టెడ్|ఎత్తాడు / లేపాడు|🏋️\nmade|మేడ్|చేశాడు|🛠️\nsit|సిట్|కూర్చో|🪑\ngave|గేవ్|ఇచ్చాడు|🎁\nwater|వాటర్|నీళ్ళు|💧\ndrink|డ్రింక్|తాగు|🥤\nwashed|వాష్డ్|కడిగాడు|🧼\nwounds|వూండ్స్|గాయాలు|🩹\nbandaged|బ్యాండేజ్డ్|కట్టు కట్టాడు|🩹\nhelped|హెల్ప్డ్|సహాయం చేశాడు|🤝\ninn|ఇన్|సత్రం|🏨\npaid|పెయిడ్|చెల్లించాడు|💵\ninnkeeper|ఇన్‌కీపర్|సత్రం యజమాని|🧑‍💼\nenough|ఇనఫ్|సరిపడా|👌\nunder|అండర్|కింద|⬇️\ncare|కేర్|సంరక్షణ / జాగ్రత్త|🤲\nI'll|ఐల్|నేను చేస్తాను|🙋\npay|పే|చెల్లించు|💳\nmore|మోర్|ఇంకా / ఎక్కువ|➕\nif|ఇఫ్|ఒకవేళ / అయితే|❔\nnecessary|నెసెసరీ|అవసరమైన|❗\nreturn|రిటర్న్|తిరిగి రావడం|🔙\ngood|గుడ్|మంచి|👍\nsoon|సూన్|త్వరలో|⏳\nrecovered|రికవర్డ్|కోలుకున్నాడు|💪\nfit|ఫిట్|ఆరోగ్యంగా|🏃\ntravel|ట్రావెల్|ప్రయాణించు|🧳\nhometown|హోమ్‌టౌన్|సొంత ఊరు|🏡\nalways|ఆల్వేస్|ఎల్లప్పుడూ|🔁\nremembered|రిమెంబర్డ్|గుర్తుంచుకున్నాడు|🧠\nSamaritan's|సమారిటన్స్|సమరయుడి|🫏\nkind|కైండ్|దయగల|🤗\ngesture|జెశ్చర్|చర్య / సంజ్ఞ|🤝\njust|జస్ట్|కేవలం / ఒక్కసారి|☝️\nthink|థింక్|ఆలోచించు|🤔\nabout|అబౌట్|గురించి|💬\nit|ఇట్|అది|👉\nwhich|విచ్|ఏది|❓\nthree|త్రీ|మూడు|3️⃣\nmen|మెన్|మనుషులు / పురుషులు|👬\ndo|డూ|చేయు|✔️\nreal|రియల్|నిజమైన|✅\nneighbour|నెయిబర్|పొరుగువాడు|🏘️\nbeaten|బీటెన్|దెబ్బలు తిన్న|🤕\n","l2":"#6|Do Good And Reap Good|మంచి చేస్తే మంచే జరుగుతుంది|🏞️\nthere|దేర్|అక్కడ|👉\nboy|బాయ్|అబ్బాయి|👦\nnamed|నేమ్డ్|పేరు గల|🏷️\nMalli|మల్లి|మల్లి (బాలుడి పేరు)|🧒\nmother|మదర్|అమ్మ / తల్లి|👩‍👦\nvalley|వ్యాలీ|లోయ|🏞️\nsurrounded|సరౌండెడ్|చుట్టూ ఉన్న|🔄\nby|బై|చేత / ద్వారా|➡️\nbeautiful|బ్యూటిఫుల్|అందమైన|🌸\nhills|హిల్స్|కొండలు|⛰️\ntrees|ట్రీస్|చెట్లు|🌳\nliked|లైక్డ్|ఇష్టపడ్డాడు|👍\nplace|ప్లేస్|ప్రదేశం / చోటు|📍\nmuch|మచ్|చాలా|🔝\nplayed|ప్లేడ్|ఆడాడు|⚽\nfriends|ఫ్రెండ్స్|స్నేహితులు|👫\nshade|షేడ్|నీడ|⛱️\nSundays|సండేస్|ఆదివారాలు|📅\nholidays|హాలిడేస్|సెలవులు|🏖️\nschool|స్కూల్|పాఠశాల / బడి|🏫\nSaturday|శాటర్‌డే|శనివారం|🗓️\nweekly|వీక్లీ|వారానికొకసారి|📆\nfair|ఫెయిర్|సంత / న్యాయమైన|🎪\nday|డే|రోజు|🌞\npeople|పీపుల్|ప్రజలు|👨‍👩‍👧\nfrom|ఫ్రమ్|నుంచి|⬅️\nvillages|విలేజెస్|గ్రామాలు|🏡\nbuy|బై|కొను|🛒\ntheir|దెయిర్|వారి|👥\ndaily|డెయిలీ|రోజువారీ|📅\ngoods|గుడ్స్|సరుకులు|🧺\ngive|గివ్|ఇవ్వు|🎁\nten|టెన్|పది|🔟\nrupees|రూపీస్|రూపాయలు|💵\nice|ఐస్|మంచు|🧊\ncream|క్రీమ్|మీగడ / క్రీమ్|🍦\nunhappy|అన్‌హ్యాపీ|సంతోషం లేని|😞\nis|ఈజ్|ఉంది / ఉన్నాడు|🟰\nangrily|యాంగ్రిలీ|కోపంగా|😠\nred|రెడ్|ఎరుపు|🔴\nface|ఫేస్|ముఖం|🙂\nran|రాన్|పరుగెత్తాడు|🏃\nhouse|హౌస్|ఇల్లు|🏠\nshouted|షౌటెడ్|అరిచాడు|📢\nagain|అగెయిన్|మళ్ళీ|🔁\nsame|సేమ్|అదే|🟰\nwords|వర్డ్స్|మాటలు / పదాలు|🔤\nother|అదర్|ఇతర / మరో|↔️\nend|ఎండ్|చివర|🔚\nafraid|అఫ్రెయిడ్|భయపడిన|😨\nAmma|అమ్మ|అమ్మ|👩\nbad|బ్యాడ్|చెడ్డ|👎\nshouting|షౌటింగ్|అరుస్తూ|📢\nsurprised|సర్‌ప్రైజ్డ్|ఆశ్చర్యపోయింది|😲\nsay|సే|చెప్పు / అను|💬\nreplied|రిప్లైడ్|జవాబిచ్చాడు|↩️\nlaughed|లాఫ్డ్|నవ్వింది|😂\ngo|గో|వెళ్ళు|🚶\nshout|షౌట్|అరువు|📢\nlove|లవ్|ప్రేమ|❤️\nnow|నౌ|ఇప్పుడు|⏱️\necho|ఎకో|ప్రతిధ్వని|🔊\nhappy|హ్యాపీ|సంతోషం|😄\nhome|హోమ్|ఇల్లు / ఇంటికి|🏡\nhugged|హగ్డ్|కౌగిలించుకున్నాడు|🤗\nlearnt|లెర్న్ట్|నేర్చుకున్నాడు|📘\nnew|న్యూ|కొత్త|🆕\nlesson|లెసన్|పాఠం|📖\nlife|లైఫ్|జీవితం|🌱\nwhatever|వాటెవర్|ఏదైనా|❔\nwe|వీ|మనం / మేము|👥\nget|గెట్|పొందు|🙌\nO|ఓ|ఓ (పిలుపు)|😮\nlook|లుక్|చూడు|👀\nmoon|మూన్|చంద్రుడు|🌙\nshe|షీ|ఆమె|👩\nshining|షైనింగ్|మెరుస్తూ|✨\nlooks|లుక్స్|కనిపిస్తుంది|👀\nlamp|ల్యాంప్|దీపం|🪔\nair|ఎయిర్|గాలి|🌬️\nlast|లాస్ట్|గత / చివరి|⏮️\nweek|వీక్|వారం|📅\nsmaller|స్మాలర్|మరింత చిన్నది|🤏\nshaped|షేప్డ్|ఆకారంలో|🔷\nbow|బో|విల్లు|🏹\nshe's|షీజ్|ఆమె ఉంది|👩\ngrown|గ్రోన్|పెరిగింది|🌱\nbigger|బిగ్గర్|మరింత పెద్దది|🐘\nround|రౌండ్|గుండ్రని|⚪\nas|యాజ్|వలె / లాగా|🟰\n","l3":"#7|Hardwork Always Pays Off|కష్టానికి ఫలితం తప్పక ఉంటుంది|🦗\ngrasshopper|గ్రాస్‌హాపర్|మిడత|🦗\ninterested|ఇంట్రెస్టెడ్|ఆసక్తి గల|🤩\ndoing|డూయింగ్|చేయడం|🛠️\nany|ఎనీ|ఏదైనా|❔\nwork|వర్క్|పని|🧹\nsing|సింగ్|పాడు|🎤\ndance|డాన్స్|నాట్యం చేయు|💃\nmet|మెట్|కలిశాడు|🤝\nants|యాంట్స్|చీమలు|🐜\nwere|వర్|ఉండెను (బహువచనం)|🕰️\ngoing|గోయింగ్|వెళ్తూ|🚶\nline|లైన్|వరుస|➖\ncome|కమ్|రా|👋\nlet's|లెట్స్|రండి మనం|🙌\nsorry|సారీ|క్షమించు|🙏\nare|ఆర్|ఉన్నారు / ఉన్నాయి|🟰\nbusy|బిజీ|పనిలో ఉన్న|⏳\ngathering|గ్యాదరింగ్|సేకరిస్తూ|🧺\nfood|ఫుడ్|ఆహారం|🍲\nrainy|రెయినీ|వర్షపు|🌧️\nseason|సీజన్|కాలం / ఋతువు|🌦️\nthey|దే|వారు / అవి|👥\nadvised|అడ్వైజ్డ్|సలహా ఇచ్చారు|💡\nlisten|లిసన్|విను|👂\ncontinued|కంటిన్యూడ్|కొనసాగించాడు|⏩\nhow|హౌ|ఎలా / ఎంత|❓\nsilly|సిల్లీ|వెర్రి|🤪\nfar|ఫార్|దూరం|🔭\nwhy|వై|ఎందుకు|❓\nshould|షుడ్|చేయాలి|☝️\ngather|గ్యాదర్|సేకరించు|🧺\nso|సో|అంత / కాబట్టి|➡️\nearly|ఎర్లీ|త్వరగా / ముందుగా|🌄\nsquirrels|స్క్విరెల్స్|ఉడుతలు|🐿️\ncalled|కాల్డ్|పిలిచాడు|📣\nha|హ|హ (నవ్వు శబ్దం)|😆\nfoolish|ఫూలిష్|తెలివితక్కువ|🤪\ntalking|టాకింగ్|మాట్లాడుతూ|💬\nsquirrel|స్క్విరెల్|ఉడుత|🐿️\ndays|డేస్|రోజులు|📅\npassed|పాస్డ్|గడిచాయి|⌛\nfind|ఫైండ్|కనుగొను|🔍\nhi|హాయ్|హాయ్ (పలకరింపు)|👋\nenjoying|ఎంజాయింగ్|ఆనందిస్తూ|😊\nmeal|మీల్|భోజనం|🍽️\nshall|షల్|(భవిష్యత్తు) చేద్దాం|🔜\njoin|జాయిన్|చేరు|🤝\ndear|డియర్|ప్రియమైన|💖\nhaving|హ్యావింగ్|కలిగి ఉంటూ / తింటూ|🍛\nhello|హలో|హలో (పలకరింపు)|👋\nnuts|నట్స్|గింజలు|🥜\neat|ఈట్|తిను|😋\nmy|మై|నా|🙋\nfriend|ఫ్రెండ్|స్నేహితుడు|🧑‍🤝‍🧑\npoor|పూర్|పాపం / పేద|🥺\nnothing|నథింగ్|ఏమీ లేదు|🫙\nrealised|రియలైజ్డ్|గ్రహించాడు|💭\nmistake|మిస్టేక్|తప్పు|❌\nworking|వర్కింగ్|పనిచేస్తూ|👷\nhard|హార్డ్|కష్టంగా / గట్టిగా|💪\n","l4":"#8|King Sibi And The Dove|శిబి చక్రవర్తి – పావురం|🕊️\nking|కింగ్|రాజు|🤴\nSibi|శిబి|శిబి (రాజు పేరు)|👑\ngenerous|జెనరస్|ఉదారమైన|🎁\nruler|రూలర్|పాలకుడు|🤴\nknown|నోన్|పేరుపొందిన / తెలిసిన|⭐\nkeeping|కీపింగ్|నిలబెట్టుకోవడం|🤝\ncourt|కోర్ట్|రాజసభ|🏛️\ndove|డవ్|పావురం|🕊️\nflew|ఫ్లూ|ఎగిరింది|🪽\nsat|శాట్|కూర్చుంది|🪑\nlap|ల్యాప్|ఒడి|🧎\noh|ఓ|ఓ (ఆశ్చర్యం / పిలుపు)|😮\nprotector|ప్రొటెక్టర్|రక్షకుడు|🛡️\nsave|సేవ్|కాపాడు|🆘\neagle|ఈగల్|గద్ద|🦅\nchasing|చేజింగ్|వెంటాడుతూ|🏃\ntouched|టచ్డ్|తాకాడు|👆\nfeathers|ఫెదర్స్|ఈకలు|🪶\ndon't|డోంట్|వద్దు / చేయకు|🙅\nbe|బీ|ఉండు|🟰\ntake|టేక్|తీసుకో|🫳\nreached|రీచ్డ్|చేరుకుంది|🏁\nprey|ప్రే|వేట / ఆహారం|🎯\nrightfully|రైట్‌ఫుల్లీ|న్యాయంగా|⚖️\nmine|మైన్|నాది|🙋\nstarve|స్టార్వ్|ఆకలితో అలమటించు|😩\nwithout|విదౌట్|లేకుండా|🚫\nhave|హ్యావ్|కలిగి ఉండు|✋\ngiven|గివెన్|ఇచ్చాను|🎁\nlet|లెట్|అనుమతించు / ఉండనివ్వు|👐\nlive|లివ్|జీవించు|🌱\nprovide|ప్రొవైడ్|అందించు|🤲\nchoose|చూజ్|ఎంచుకో|👉\nportion|పోర్షన్|భాగం|🍰\nyour|యువర్|మీ / నీ|👉\nflesh|ఫ్లెష్|మాంసం|🥩\nweight|వెయిట్|బరువు|⚖️\nagreed|అగ్రీడ్|అంగీకరించాడు|👍\nordered|ఆర్డర్డ్|ఆజ్ఞాపించాడు|📜\nbring|బ్రింగ్|తీసుకురా|📦\nweighing|వెయింగ్|తూకం వేసే|⚖️\nscale|స్కేల్|త్రాసు|⚖️\nplaced|ప్లేస్డ్|ఉంచాడు|📥\nbody|బాడీ|శరీరం|🧍\nequal|ఈక్వల్|సమానమైన|🟰\ntried|ట్రైడ్|ప్రయత్నించాడు|💪\nmany|మెనీ|చాలా|🔢\ntimes|టైమ్స్|సార్లు|🔁\nheavier|హెవియర్|మరింత బరువైన|🏋️\ndove's|డవ్స్|పావురం యొక్క|🕊️\nside|సైడ్|వైపు|↔️\nfinally|ఫైనల్లీ|చివరకు|🏁\nhimself|హిమ్‌సెల్ఫ్|తనే స్వయంగా|🙋‍♂️\nturned|టర్న్డ్|మారిపోయాయి|🔄\ninto|ఇంటు|లోకి / గా|📥\nGods|గాడ్స్|దేవతలు|🙏\ncharity|చారిటీ|దానగుణం|💝\nwanted|వాంటెడ్|కోరుకున్నారు|🙋\ntest|టెస్ట్|పరీక్షించు|📝\nsatisfied|శాటిస్‌ఫైడ్|తృప్తి చెందారు|😌\nbefore|బిఫోర్|ముందు / మునుపటిలా|⏪\ngreatness|గ్రేట్‌నెస్|గొప్పతనం|🏆\npraised|ప్రెయిజ్డ్|కీర్తించబడుతుంది|👏\nforever|ఫరెవర్|ఎప్పటికీ|♾️\nheart|హార్ట్|గుండె / హృదయం|❤️\nseed|సీడ్|విత్తనం|🌰\nburied|బరీడ్|పాతిపెట్టబడిన|🕳️\ndeep|డీప్|లోతుగా|⬇️\nlittle|లిటిల్|చిన్న|🤏\nplant|ప్లాంట్|మొక్క|🪴\nlay|లే|పడుకుంది|🛌\nfast|ఫాస్ట్|గాఢంగా / వేగంగా|💤\nasleep|అస్లీప్|నిద్రలో|😴\nwake|వేక్|మేలుకో|⏰\nsunshine|సన్‌షైన్|సూర్యకాంతి|☀️\ncreep|క్రీప్|మెల్లగా కదులు|🐛\nlight|లైట్|వెలుగు|💡\nraindrops|రెయిన్‌డ్రాప్స్|వాన చినుకులు|💧\nbright|బ్రైట్|మెరిసే|✨\nrose|రోజ్|పైకి లేచింది|🌱\nsee|సీ|చూడు|👀\nwonderful|వండర్‌ఫుల్|అద్భుతమైన|🤩\noutside|అవుట్‌సైడ్|బయట|🌍\nworld|వర్ల్డ్|ప్రపంచం|🌏\nmight|మైట్|కావచ్చు|🤔\n"};
+const COLORS=["#ff7a59","#2bb673","#7b61ff","#0a8fb8"];
+const LESSONS=Object.values(RAW).map((txt,i)=>{const ls=txt.trim().split("\n");const [n,t,te,e]=ls[0].slice(1).split("|");
+  return{n,t,te,e,c:COLORS[i%4],words:ls.slice(1).map(l=>{const [w,p,m,em]=l.split("|");return{w,p,m,e:em}})}});
+// speech
+let voices=[];function loadV(){voices=speechSynthesis.getVoices()}
+if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function pickVoice(l){l=l.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace("_","-")===l)||voices.find(v=>v.lang.toLowerCase().startsWith(l.slice(0,2)))}
+let tokS=0;
+function speak(parts,cb){const tok=++tokS;if(!("speechSynthesis" in window)){setTimeout(()=>cb&&cb(),900);return}
+  speechSynthesis.cancel();let i=0;
+  const next=()=>{if(tok!==tokS)return;if(i>=parts.length){cb&&cb();return}
+    const [t,lang,rate,on]=parts[i++];if(on)on();const u=new SpeechSynthesisUtterance(t);u.lang=lang||"en-IN";const v=pickVoice(u.lang);if(v)u.voice=v;u.rate=rate||.85;
+    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(g);setTimeout(next,220)};
+    const g=setTimeout(fin,2500+t.length*150);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)};
+  setTimeout(next,60)}
+function stopSpeak(){tokS++;try{speechSynthesis.cancel()}catch(e){}}
+// nav
+let stack=["home"];
+function show(id,push=true){stopSpeak();stopAuto();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  document.getElementById("s-"+id).classList.add("on");if(push&&stack[stack.length-1]!==id)stack.push(id);
+  document.getElementById("backBtn").style.display=stack.length>1?"inline-block":"none";window.scrollTo({top:0,behavior:"smooth"})}
+function goBack(){if(stack.length>1){stack.pop();show(stack[stack.length-1],false)}}
+history.pushState(null,"");addEventListener("popstate",()=>{if(stack.length>1){goBack();history.pushState(null,"")}});
+// home
+document.getElementById("lessonList").innerHTML=LESSONS.map((L,i)=>`<button class="lc" style="--c:${L.c}" onclick="openLesson(${i})"><span class="e">${L.e}</span><span><small>Unit ${L.n}</small><b>${L.t}</b><i>${L.te}</i></span><span class="cnt">${L.words.length}<span>పదాలు</span></span></button>`).join("");
+let LI=0,list=[],cur=0,auto=false;
+function openLesson(i){LI=i;const L=LESSONS[i];document.getElementById("lHead").style.setProperty("--c",L.c);
+  document.getElementById("lHead").innerHTML=`<span class="e">${L.e}</span><span><b>Unit ${L.n}: ${L.t}</b><i>${L.te} · ${L.words.length} పదాలు${i>0?" (ముందు పాఠాల్లో లేని కొత్త పదాలు)":""}</i></span>`;
+  document.getElementById("search").value="";show("lesson");renderGrid()}
+function renderGrid(){const q=document.getElementById("search").value.trim().toLowerCase();const L=LESSONS[LI];
+  list=L.words.filter(o=>!q||o.w.toLowerCase().includes(q)||o.m.includes(q));
+  document.getElementById("grid").innerHTML=list.map((o,i)=>`<button class="wc" onclick="openWord(${i})"><div class="no">${L.words.indexOf(o)+1}</div><div class="e">${o.e}</div><div class="w">${o.w}</div><div class="m">${o.m}</div></button>`).join("")||"<p>పదం దొరకలేదు</p>"}
+document.getElementById("search").oninput=renderGrid;
+function openWord(i,a){if(!list.length)return;cur=i;show("detail");render();if(a)setTimeout(toggleAuto,300);else sayWord()}
+function render(){const o=list[cur],L=LESSONS[LI];const d=document.getElementById("dLt");d.textContent="Unit "+L.n;d.style.setProperty("--c",L.c);
+  document.getElementById("dCount").textContent=`${cur+1} / ${list.length}`;
+  const e=document.getElementById("dE");e.textContent=o.e;e.style.animation="none";void e.offsetWidth;e.style.animation="";
+  document.getElementById("dW").textContent=o.w;document.getElementById("dP").textContent="ఉచ్ఛారణ: "+o.p;document.getElementById("dM").textContent=o.m;
+  document.getElementById("dL").innerHTML=[...o.w].map(c=>`<span class="hid">${c}</span>`).join("")}
+function step(d){stopAuto();stopSpeak();cur=(cur+d+list.length)%list.length;render();sayWord()}
+function sayWord(cb){speak([[list[cur].w,"en-IN",.7]],cb)}
+function sayMeaning(cb){speak([[list[cur].m,"te-IN",.9]],cb)}
+function spellWord(cb){const w=list[cur].w;const sp=[...document.querySelectorAll("#dL span")];
+  sp.forEach(s=>{s.classList.add("hid");s.classList.remove("hl","show")});
+  const parts=[...w].map((c,k)=>[c==="'"?"apostrophe":c.toUpperCase(),"en-IN",.85,()=>{sp.forEach(s=>s.classList.remove("hl"));const s=sp[k];if(s){s.classList.remove("hid");s.classList.add("hl","show")}}]);
+  parts.push([w,"en-IN",.7,()=>sp.forEach(s=>s.classList.remove("hid","hl"))]);
+  speak(parts,()=>{sp.forEach(s=>s.classList.remove("hl"));cb&&cb()})}
+function toggleAuto(){if(auto){stopAuto();stopSpeak();return}auto=true;document.getElementById("autoBtn").textContent="⏸️ ఆపు";run()}
+function stopAuto(){auto=false;const b=document.getElementById("autoBtn");if(b)b.textContent="▶️ ఆటో"}
+function run(){if(!auto)return;sayWord(()=>{if(!auto)return;spellWord(()=>{if(!auto)return;sayMeaning(()=>{if(!auto)return;
+  setTimeout(()=>{if(!auto)return;if(cur>=list.length-1){stopAuto();return}cur++;render();run()},800)})})})}
+
+// ---------- spelling game ----------
+let G=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startGame(li){const pool=(li===-1?LESSONS.flatMap(L=>L.words):LESSONS[li].words).filter(o=>/^[A-Za-z']+$/.test(o.w)&&o.w.replace("'","").length>=2);
+  G={li,qs:shuf(pool),qi:0,r:0,rounds:Math.min(10,pool.length),score:0,lock:false,miss:0};
+  document.getElementById("gName").textContent="🎮 స్పెల్లింగ్ ఆట"+(li===-1?" – అన్ని పాఠాలు":" – Unit "+LESSONS[li].n);show("play");nextRound()}
+function gUpd(){document.getElementById("gScore").textContent=G.score;document.getElementById("gProg").style.width=(G.r/G.rounds*100)+"%"}
+function nextRound(){gUpd();if(G.r>=G.rounds)return endGame();const o=G.qs[G.qi++%G.qs.length];G.miss=0;
+  const W=o.w;let pos=0;const tiles=shuf([...W].map((c,i)=>({c,i})));const st=document.getElementById("stage");
+  st.innerHTML=`<div class="q">పదం విని, అక్షరాలను సరైన వరుసలో నొక్కు (${G.r+1}/${G.rounds})</div><div class="qe">${o.e}</div>
+  <div style="font-size:22px;font-weight:800;color:var(--pink)">${o.m}</div>
+  <div class="slots ${W.length>9?"xs":W.length>6?"sm":""}">${[...W].map((_,i)=>`<div class="slot${i===0?" nx":""}"></div>`).join("")}</div>
+  <div class="tiles">${tiles.map((x,k)=>`<button class="tile" data-k="${k}">${x.c}</button>`).join("")}</div>
+  <div class="gbar" style="margin-top:14px"><button class="ab y" id="rep">🔊 మళ్ళీ విను</button><button class="ab p" id="hint">💡 సహాయం</button></div><div class="fb" id="fb"></div>`;
+  const slots=st.querySelectorAll(".slot");
+  const put=(b,x)=>{slots[pos].textContent=x.c;slots[pos].classList.remove("nx");b.classList.add("used");pos++;if(slots[pos])slots[pos].classList.add("nx");
+    if(pos===W.length){G.lock=true;if(G.miss<=1)G.score++;gUpd();const fb=document.getElementById("fb");fb.className="fb ok";fb.textContent="🎉 సరైనది! "+o.w+" = "+o.m;confetti(8);
+      const parts=[...W].map(c=>[c==="'"?"apostrophe":c.toUpperCase(),"en-IN",.95]);
+      speak([[["Very good!","Excellent!","Super!","Well done!","Great job!"][Math.floor(Math.random()*5)],"en-IN",.95],...parts,[W,"en-IN",.7],[o.m,"te-IN",.9]],()=>{G.r++;G.lock=false;nextRound()})}
+    else speak([[x.c==="'"?"apostrophe":x.c.toUpperCase(),"en-IN",.95]])};
+  st.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(G.lock)return;const x=tiles[+b.dataset.k];
+    if(x.c.toLowerCase()===W[pos].toLowerCase())put(b,x);
+    else{G.miss++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);const fb=document.getElementById("fb");fb.className="fb no";fb.textContent="😟 మళ్ళీ ప్రయత్నించు!";speak([["Try again","en-IN",.95]])}});
+  document.getElementById("rep").onclick=()=>speak([[W,"en-IN",.65]]);
+  document.getElementById("hint").onclick=()=>{if(G.lock)return;G.miss+=2;const b=[...st.querySelectorAll(".tile:not(.used)")].find(bb=>tiles[+bb.dataset.k].c.toLowerCase()===W[pos].toLowerCase());if(b)put(b,tiles[+b.dataset.k])};
+  speak([[W,"en-IN",.65]])}
+function endGame(){const pct=G.score/G.rounds;const stars=pct>=.9?3:pct>=.6?2:1;document.getElementById("gProg").style.width="100%";confetti(30);
+  document.getElementById("stage").innerHTML=`<div class="end"><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><h3>${stars===3?"అద్భుతం! 🏆":stars===2?"చాలా బాగుంది! 👏":"బాగుంది! మళ్ళీ ఆడు 💪"}</h3>
+  <p style="font-size:20px;font-weight:800">స్కోర్: ${G.score} / ${G.rounds}</p><div class="gbar"><button class="ab y" onclick="startGame(${G.li})">🔁 మళ్ళీ ఆడు (కొత్త పదాలు)</button><button class="ab" onclick="goBack()">⬅ వెనుకకు</button></div></div>`;
+  speak([[stars===3?"Excellent! You are a star!":"Good job! Play again!","en-IN",.95]])}
+function confetti(n){const em=["🎉","⭐","🎈","✨","🌟","🍬"];for(let i=0;i<n;i++){const d=document.createElement("div");d.className="confetti";d.textContent=em[i%em.length];
+  d.style.left=Math.random()*100+"vw";d.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+</script>
+</body>
+</html>
